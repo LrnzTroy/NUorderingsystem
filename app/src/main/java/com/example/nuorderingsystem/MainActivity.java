@@ -25,8 +25,8 @@ public class MainActivity extends AppCompatActivity {
         Button btnLog = findViewById(R.id.btnLog);
 
         btnLog.setOnClickListener(v->{
-            String logUser = "User123";
-            String logPass = "Password123";
+            String logUser = "student";
+            String logPass = "12345";
             String user = logUn.getText().toString().trim();
             String pass = logPw.getText().toString().trim();
 
