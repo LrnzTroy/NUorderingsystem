@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
+import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,6 +19,7 @@ public class MainActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
 
+        Intent orderMenu = new Intent(MainActivity.this, OrderMenu.class);
         EditText logUn = findViewById(R.id.logUn);
         EditText logPw = findViewById(R.id.logPw);
         Button btnLog = findViewById(R.id.btnLog);
@@ -34,7 +35,9 @@ public class MainActivity extends AppCompatActivity {
             } else if (pass.isEmpty()) {
                 Toast.makeText(this, "Enter Password", Toast.LENGTH_SHORT).show();
             } else if (user.equals(logUser) && pass.equals(logPass)){
-                Toast.makeText(this, "You have successfully logged in, welcome!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Login Successful, Welcome!", Toast.LENGTH_SHORT).show();
+                orderMenu.putExtra("username", user);
+                startActivity(orderMenu);
             } else {
                 Toast.makeText(this, "Incorrect Username or Password.", Toast.LENGTH_SHORT).show();
             }
