@@ -19,14 +19,17 @@ public class MainActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
 
+        Intent register = new Intent(MainActivity.this, Registration.class);
         Intent orderMenu = new Intent(MainActivity.this, OrderMenu.class);
+
         EditText logUn = findViewById(R.id.logUn);
         EditText logPw = findViewById(R.id.logPw);
         Button btnLog = findViewById(R.id.btnLog);
+        Button accReg = findViewById(R.id.accReg);
 
         btnLog.setOnClickListener(v->{
-            String logUser = "student";
-            String logPass = "12345";
+            String logUser = getIntent().getStringExtra("username");
+            String logPass = getIntent().getStringExtra("password");
             String user = logUn.getText().toString().trim();
             String pass = logPw.getText().toString().trim();
 
@@ -42,6 +45,10 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, "Incorrect Username or Password.", Toast.LENGTH_SHORT).show();
             }
             return;
+        });
+
+        accReg.setOnClickListener(v->{
+            startActivity(register);
         });
     }
 }

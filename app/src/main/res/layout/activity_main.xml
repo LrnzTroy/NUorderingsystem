@@ -58,6 +58,15 @@
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp"/>
 
+    <Button
+        android:id="@+id/accReg"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="Register Account"
+        android:textSize="15sp"
+        android:textColor="#808080"
+        android:backgroundTint="#fff"/>
+
 
 
 </LinearLayout>

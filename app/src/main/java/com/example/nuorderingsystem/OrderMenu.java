@@ -44,7 +44,7 @@ public class OrderMenu extends AppCompatActivity {
         btnDS.setOnClickListener(v-> {
             total += 39.99;
             orders = orders + "Dark Souls 1\n";
-            price = price + "39.9\n";
+            price = price + "39.99\n";
         });
         btnDbl.setOnClickListener(v-> {
             total += 49.99;
